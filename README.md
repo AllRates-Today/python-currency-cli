@@ -1,6 +1,6 @@
 # python-currency-cli
 
-A currency converter for the terminal and for your own scripts, built on **official central bank rates**. Zero dependencies, no API key.
+A currency converter for the terminal and for your own scripts, built on **official central bank rates**. Zero dependencies.
 
 ```
 $ currency convert 100 USD EUR
@@ -11,7 +11,9 @@ $ currency table hmrc
 $ currency sources
 ```
 
-Rates come from the keyless [AllRatesToday](https://allratestoday.com/central-bank-rates-api/) open endpoint, which republishes each institution's own table once a day: ECB, Federal Reserve, Bank of England, RBI, PBoC, HMRC, US Treasury and 117 more. Every answer tells you whether the rate was **published**, an **inverse**, or a **cross** via the bank's home currency, so you can cite it correctly on an invoice or tax return.
+Sources such as `hmrc` and `rbi` need a [free API key](https://allratestoday.com/register) in `ALLRATES_API_KEY`.
+
+Rates come from the [AllRatesToday](https://allratestoday.com/central-bank-rates-api/) endpoint, which republishes each institution's own table once a day: ECB, Federal Reserve, Bank of England, RBI, PBoC, HMRC, US Treasury and 117 more. Every answer tells you whether the rate was **published**, an **inverse**, or a **cross** via the bank's home currency, so you can cite it correctly on an invoice or tax return.
 
 ## Use this template
 

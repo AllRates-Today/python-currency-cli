@@ -1,4 +1,4 @@
-"""Currency conversion from official central bank rates, with no API key."""
+"""Currency conversion from official central bank rates."""
 from .rates import convert, latest_table, list_sources, live_rate
 
 __all__ = ["convert", "latest_table", "list_sources", "live_rate"]

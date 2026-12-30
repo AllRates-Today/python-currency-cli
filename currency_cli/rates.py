@@ -2,7 +2,8 @@
 
 Two data paths, both from AllRatesToday (https://allratestoday.com):
 
-* Official central bank tables: keyless, edge-cached, published once a day.
+* Official central bank tables, published once a day. Tax and customs sources
+  and some central banks need a free API key in ALLRATES_API_KEY.
   https://allratestoday.com/api/open/central-bank/<bank>
 * Live mid-market rates for 160+ currencies: needs a free API key in the
   ALLRATES_API_KEY environment variable.
@@ -33,7 +34,8 @@ def list_sources() -> list[dict]:
 
 def latest_table(bank: str = "ecb") -> dict:
     """The bank's latest published table: {'bank', 'rate_date', 'rates': [...]}."""
-    return _get(f"{OPEN}/central-bank/{bank.lower()}")
+    key = os.environ.get("ALLRATES_API_KEY")
+    return _get(f"{OPEN}/central-bank/{bank.lower()}", {"Authorization": f"Bearer {key}"} if key else None)
 
 
 def convert(amount: float, source: str, target: str, bank: str = "ecb") -> dict:
